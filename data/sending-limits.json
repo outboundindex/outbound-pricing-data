@@ -1,0 +1,94 @@
+{
+  "dataset": "Email Provider Sending Limits & 2026 Bulk-Sender Rules",
+  "publisher": "Outbound Index",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "verified_date": "2026-12-22",
+  "canonical_url": "https://www.theoutboundindex.com/guides/email-sending-limits",
+  "google_workspace": {
+    "source_url": "https://knowledge.workspace.google.com/admin/gmail/gmail-sending-limits-in-google-workspace",
+    "window": "rolling_24_hours",
+    "paid_messages_per_day": 2000,
+    "mail_merge_messages_per_day": 1500,
+    "trial_messages_per_day": 500,
+    "trial_upgrade_threshold_usd": 100,
+    "trial_upgrade_wait_days_max": 75,
+    "total_recipients_per_day": 10000,
+    "external_recipients_per_day": 3000,
+    "unique_recipients_per_day": 3000,
+    "unique_external_recipients_per_day": 2000,
+    "trial_unique_external_recipients_per_day": 500,
+    "recipients_per_message_web": 2000,
+    "external_recipients_per_message_web": 500,
+    "recipients_per_message_smtp_pop_imap": 100,
+    "recipients_per_message_gmail_api": 500,
+    "smtp_relay_messages_per_user_per_day": 10000,
+    "smtp_relay_unique_recipients_per_user_per_day": 10000,
+    "free_gmail_messages_per_day": 500,
+    "free_gmail_recipients_per_message_smtp": 100
+  },
+  "microsoft_365_exchange_online": {
+    "source_url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits",
+    "merrl_cancellation_url": "https://techcommunity.microsoft.com/blog/exchange/exchange-online-canceling-the-mailbox-external-recipient-rate-limit/4483498",
+    "merrl_2000_status": "canceled_indefinitely_2026-01-06",
+    "merrl_message_center_id": "MC787382",
+    "window": "rolling_24_hours",
+    "recipient_rate_limit_per_mailbox_per_day": 10000,
+    "message_rate_limit_per_mailbox_per_minute": 30,
+    "recipients_per_message_default": 500,
+    "recipients_per_message_max_customizable": 1000,
+    "terrl_formula": "500 * (purchased_email_licenses ** 0.7) + 9500",
+    "terrl_examples": {
+      "1_license": 10000,
+      "5_licenses": 11043,
+      "10_licenses": 12006,
+      "25_licenses": 14259,
+      "50_licenses": 17230,
+      "100_licenses": 22059,
+      "250_licenses": 33371,
+      "500_licenses": 48238,
+      "1000_licenses": 72446
+    },
+    "new_paid_tenant_terrl_ramp": {
+      "days_1_to_30_pct": 10,
+      "days_31_to_60_pct": 25,
+      "after_day_60_pct": 100
+    },
+    "onmicrosoft_domain_external_cap_per_org_per_day": 100,
+    "trial_tenant_terrl_note": "Listed as 5,000 on Exchange Online limits page and 500 in Exchange Team announcement."
+  },
+  "bulk_sender_rules_2026": [
+    {
+      "provider": "Google (Gmail personal @gmail.com / @googlemail.com)",
+      "source_url": "https://support.google.com/a/answer/81126",
+      "bulk_threshold": "5,000+ messages/day across primary domain & all subdomains (permanent once crossed)",
+      "spf_dkim": "Both SPF and DKIM required (1024-bit min, 2048-bit recommended)",
+      "dmarc": "Required (p=none min) with SPF or DKIM alignment to From domain",
+      "spam_rate_target": "< 0.10% recommended",
+      "spam_rate_hard_limit": "< 0.30% hard ceiling (ineligible for delivery mitigation above 0.3%)",
+      "one_click_unsubscribe": "Required for marketing/subscribed mail (RFC 8058 POST + visible body link, honored within 48h)",
+      "enforcement_timeline": "Feb 2024 auth, Jun 2024 one-click & 0.3% mitigation; Nov 2025 escalated to 4xx/5xx SMTP rejections"
+    },
+    {
+      "provider": "Yahoo Mail",
+      "source_url": "https://senders.yahooinc.com/best-practices/",
+      "bulk_threshold": "Significant volume of mail (no published numeric cutoff)",
+      "spf_dkim": "Both SPF and DKIM required",
+      "dmarc": "Required (p=none min, relaxed alignment accepted; rua reporting recommended)",
+      "spam_rate_target": "< 0.30% (calculated on inbox-delivered mail)",
+      "spam_rate_hard_limit": "< 0.30% enforcement threshold",
+      "one_click_unsubscribe": "Required for bulk marketing/subscribed mail (RFC 8058 recommended, mailto acceptable + visible body link, honored within 2 days)",
+      "enforcement_timeline": "Enforced since Feb 2024 across Yahoo-managed domains"
+    },
+    {
+      "provider": "Microsoft Outlook.com (outlook.com, hotmail.com, live.com)",
+      "source_url": "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730",
+      "bulk_threshold": "> 5,000 messages/day to Microsoft consumer domains",
+      "spf_dkim": "Both SPF and DKIM required",
+      "dmarc": "Required (p=none min) aligned with SPF or DKIM (both recommended)",
+      "spam_rate_target": "Low bounce and complaint rates (hygiene enforcement)",
+      "spam_rate_hard_limit": "Direct rejection for auth non-compliance",
+      "one_click_unsubscribe": "Easy, clearly visible opt-out mechanism recommended for marketing/bulk mail",
+      "enforcement_timeline": "Enforced May 5, 2025 with direct SMTP rejection (550; 5.7.515 Access denied, sending domain does not meet the required authentication level)"
+    }
+  ]
+}
