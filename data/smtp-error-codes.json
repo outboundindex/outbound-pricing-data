@@ -1,0 +1,463 @@
+{
+  "dataset": "SMTP Error Code and NDR Bounce Decoder: Gmail, Microsoft 365 and Yahoo (2026)",
+  "publisher": "Outbound Index",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "updated_at": "2026-12-22",
+  "cors": "*",
+  "canonical_url": "https://www.theoutboundindex.com/guides/email-smtp-error-codes",
+  "records": 26,
+  "documentation_levels": {
+    "exact": "The source lists this code.",
+    "range": "The source documents a range that contains this code.",
+    "family": "The source documents the wider code family, not this exact string.",
+    "enhanced_only": "The source defines the enhanced code. The three-digit reply code paired with it can vary by server."
+  },
+  "codes": [
+    {
+      "code": "550 5.7.26",
+      "enhanced_code": "5.7.26",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Authentication",
+      "bounce_type": "hard",
+      "official_meaning": "Blocked because the sender is unauthenticated, SPF hard-failed, or the message failed the sending domain's DMARC policy.",
+      "remediation_steps": [
+        "Pass SPF or DKIM. Bulk senders to Gmail need both.",
+        "Align the From: domain with the SPF or DKIM domain so DMARC passes.",
+        "Add every service that sends for you to the SPF record.",
+        "Resend only after a test message shows the checks passing."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "421 4.7.28",
+      "enhanced_code": "4.7.28",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Rate Limit",
+      "bounce_type": "soft",
+      "official_meaning": "Gmail detected an unusual rate of email. The limit can apply to your IP, IP netblock, DKIM domain, SPF domain or a URL domain in the message.",
+      "remediation_steps": [
+        "Stop sending for at least 10 minutes and identify the cause.",
+        "If the message does not name the quota, assume the DKIM, SPF and IP quotas are all affected.",
+        "Resume on a single connection, then add connections one at a time."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "421 4.7.26",
+      "enhanced_code": "4.7.26",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Authentication",
+      "bounce_type": "soft",
+      "official_meaning": "Rate limited because the message is unauthenticated. Gmail requires all senders to pass SPF or DKIM.",
+      "remediation_steps": [
+        "Read the DKIM and SPF results printed in the error.",
+        "Publish or correct the SPF record for the MAIL FROM domain.",
+        "Turn on DKIM signing and publish the matching public key.",
+        "Let the server retry once a check passes."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.25",
+      "enhanced_code": "5.7.25",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Authentication",
+      "bounce_type": "hard",
+      "official_meaning": "Blocked because the sending IP has no PTR record, or its forward DNS entry does not point back to that IP.",
+      "remediation_steps": [
+        "Ask whoever controls the sending IP to publish a PTR record.",
+        "Give that hostname an A or AAAA record that resolves to the same IP.",
+        "Check both directions before you resend."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.27",
+      "enhanced_code": "5.7.27",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Authentication",
+      "bounce_type": "hard",
+      "official_meaning": "Blocked because the message did not pass SPF. Gmail requires bulk senders to authenticate with SPF.",
+      "remediation_steps": [
+        "Find the sending IP in the error and confirm which service owns it.",
+        "Add that service to the SPF record of the MAIL FROM domain.",
+        "Resend after SPF passes."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.1.1",
+      "enhanced_code": "5.1.1",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Recipient Invalid",
+      "bounce_type": "hard",
+      "official_meaning": "The email account you tried to reach does not exist.",
+      "remediation_steps": [
+        "Check the address for typos and stray spaces.",
+        "Remove the address from your list if it is correct as typed.",
+        "Do not retry the same address."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.1",
+      "enhanced_code": "5.7.1",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "Gmail uses this code for several blocks, including likely unsolicited mail, very low IP or domain reputation, a domain policy, and malformed or missing headers.",
+      "remediation_steps": [
+        "Read the text after the code, because it names the specific cause.",
+        "For spam or reputation text, pause the campaign and review list source, complaints and content.",
+        "For header text, fix the From: or Message-ID: header it names.",
+        "For policy text, or a gcdp suffix, contact the domain's administrator."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "450 4.2.1",
+      "enhanced_code": "4.2.1",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Rate Limit",
+      "bounce_type": "soft",
+      "official_meaning": "The recipient is receiving mail too quickly, or your SMTP relay peak limit was exceeded. The error is temporary.",
+      "remediation_steps": [
+        "Let the server retry later.",
+        "Slow down repeated messages to the same recipient.",
+        "If the text mentions SMTP relay, ask your Workspace administrator to check relay limits."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "552 5.2.2",
+      "enhanced_code": "5.2.2",
+      "provider": "Google Workspace / Gmail",
+      "provider_id": "google",
+      "category": "Mailbox/Size",
+      "bounce_type": "hard",
+      "official_meaning": "The recipient's inbox is out of storage space and inactive.",
+      "remediation_steps": [
+        "Stop sending to this address.",
+        "If you know the recipient, ask them through another channel to free up Google storage."
+      ],
+      "official_source_url": "https://support.google.com/a/answer/3726730",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.515",
+      "enhanced_code": "5.7.515",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Authentication",
+      "bounce_type": "hard",
+      "official_meaning": "Access denied. The sending domain does not meet the authentication level Outlook.com requires from high-volume senders.",
+      "remediation_steps": [
+        "Make SPF pass and DKIM pass. Both are required.",
+        "Publish a DMARC record with at least p=none.",
+        "Align the 5322.From domain with the SPF or DKIM domain.",
+        "Check that third-party senders sign with your domain."
+      ],
+      "official_source_url": "https://support.microsoft.com/outlook/fix-ndr-error-550-5-7-515-in-outlook-com",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.4.1",
+      "enhanced_code": "5.4.1",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Recipient Invalid",
+      "bounce_type": "hard",
+      "official_meaning": "Recipient address rejected: access denied. The address does not exist in the recipient's Microsoft 365 organization. Microsoft also lists 5.4.1 for relay access denied.",
+      "remediation_steps": [
+        "Check the recipient address and remove it if it is wrong.",
+        "If the text says Relay Access Denied, the recipient's admin should check the domain's MX record and mail server setup.",
+        "If the address is valid, the recipient's admin should confirm that it exists in Exchange Online."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/use-directory-based-edge-blocking",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.1.10",
+      "enhanced_code": "5.1.10",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Recipient Invalid",
+      "bounce_type": "hard",
+      "official_meaning": "Recipient not found. The SMTP address lookup did not find the recipient.",
+      "remediation_steps": [
+        "Check the address and retype it instead of using autocomplete.",
+        "Remove the address if the recipient has left.",
+        "If the address is valid, the recipient's admin should check the mailbox, license, forwarding rules and MX record."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/fix-error-code-550-5-1-10-in-exchange-online",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.705",
+      "enhanced_code": "5.7.705",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "Access denied, tenant has exceeded threshold. Exchange Online blocks outgoing mail when an organization sends too much spam or bulk mail.",
+      "remediation_steps": [
+        "Stop outbound campaigns from the tenant.",
+        "Have an admin look for compromised accounts, connectors and on-premises servers.",
+        "Turn on multifactor authentication.",
+        "Contact Microsoft Support to remove the block once the cause is fixed."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/fix-error-codes-550-5-7-703-550-5-7-705-550-5-7-708-550-5-7-750",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.708",
+      "enhanced_code": "5.7.708",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "Access denied, traffic not accepted from this IP. The sending IP has a low reputation. New and trial tenants are more likely to see it.",
+      "remediation_steps": [
+        "Have an email admin handle this one, because users cannot fix it.",
+        "On a trial subscription, ask Microsoft Support for an IP address exception until Exchange Online licenses are assigned."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/fix-error-codes-550-5-7-703-550-5-7-705-550-5-7-708-550-5-7-750",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.750",
+      "enhanced_code": "5.7.750",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "Client blocked from sending from unregistered domains. A large volume of mail came from a domain that is not an accepted domain in the tenant.",
+      "remediation_steps": [
+        "Add and validate every sending domain in Microsoft 365.",
+        "Use a certificate-based connector with an accepted domain.",
+        "Check for unusual connectors and compromised accounts.",
+        "Contact Microsoft Support to remove the block once the cause is fixed."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/fix-error-codes-550-5-7-703-550-5-7-705-550-5-7-708-550-5-7-750",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "451 4.7.650",
+      "enhanced_code": "4.7.650",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Reputation/Block",
+      "bounce_type": "soft",
+      "official_meaning": "Access denied, please try again later. Suspicious activity was detected and sending was temporarily restricted for further evaluation.",
+      "remediation_steps": [
+        "Let the server retry. Microsoft says the restriction is lifted shortly if the activity is valid.",
+        "Reduce volume from the affected IP while it is restricted.",
+        "Review complaints, list quality and authentication for that IP."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/non-delivery-reports-in-exchange-online",
+      "documentation": "range",
+      "documentation_note": "Microsoft documents the range 4.7.500-699, not 4.7.650 on its own."
+    },
+    {
+      "code": "550 5.7.511",
+      "enhanced_code": "5.7.511",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "Access denied, banned sender. The IP you are sending from was banned.",
+      "remediation_steps": [
+        "Fix the cause of the abuse before asking for removal.",
+        "Email delist@microsoft.com with the full NDR code and the IP address.",
+        "Do not use the delist portal. Microsoft says it cannot clear this code."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/defender-office-365/external-senders-use-the-delist-portal-to-unblock-yourself",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "550 5.7.134",
+      "enhanced_code": "5.7.134",
+      "provider": "Microsoft 365 / Outlook.com",
+      "provider_id": "microsoft",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "The recipient mailbox is set to reject messages from outside its organization.",
+      "remediation_steps": [
+        "Stop sending to this address. The sender cannot fix this.",
+        "If the mail is expected, ask the recipient's admin to allow external senders or add you to the mailbox's allowed senders list."
+      ],
+      "official_source_url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/fix-error-code-5-7-134-in-exchange-online",
+      "documentation": "exact",
+      "documentation_note": "The source lists this code."
+    },
+    {
+      "code": "554 5.7.9",
+      "enhanced_code": "5.7.9",
+      "provider": "Yahoo Mail",
+      "provider_id": "yahoo",
+      "category": "Authentication",
+      "bounce_type": "hard",
+      "official_meaning": "Permanent failure. Yahoo's listed causes for 553 and 554 errors include failed DMARC or DKIM checks and content it will not accept for policy reasons.",
+      "remediation_steps": [
+        "Make SPF and DKIM pass, and publish DMARC.",
+        "If mail is forwarded, consider adding ARC.",
+        "If authentication passes, review the content and links.",
+        "Do not retry the same message."
+      ],
+      "official_source_url": "https://senders.yahooinc.com/smtp-error-codes/",
+      "documentation": "family",
+      "documentation_note": "Yahoo documents 554 errors and authentication failures, not the enhanced code 5.7.9."
+    },
+    {
+      "code": "421 TS04",
+      "enhanced_code": null,
+      "provider": "Yahoo Mail",
+      "provider_id": "yahoo",
+      "category": "Rate Limit",
+      "bounce_type": "soft",
+      "official_meaning": "Message temporarily deferred. Yahoo's listed causes for TS errors are user complaints, spam-like content, poor IP reputation and unusual traffic patterns.",
+      "remediation_steps": [
+        "Let the server retry later.",
+        "Reduce volume from the affected IP.",
+        "Review complaints and recent content changes.",
+        "If it continues, send Yahoo a Sender Support Request with the full error."
+      ],
+      "official_source_url": "https://senders.yahooinc.com/smtp-error-codes/",
+      "documentation": "family",
+      "documentation_note": "Yahoo documents TS* errors as a group, not TS04 on its own. Logs may show the tag as TSS04."
+    },
+    {
+      "code": "553 5.7.1",
+      "enhanced_code": "5.7.1",
+      "provider": "Yahoo Mail",
+      "provider_id": "yahoo",
+      "category": "Reputation/Block",
+      "bounce_type": "hard",
+      "official_meaning": "Permanent failure. Yahoo's listed causes for 553 and 554 errors include an IP listed by Spamhaus and other suspicious behavior.",
+      "remediation_steps": [
+        "Look up the sending IP at spamhaus.org.",
+        "Fix the cause of any listing, then request removal from Spamhaus.",
+        "Do not retry the same message."
+      ],
+      "official_source_url": "https://senders.yahooinc.com/smtp-error-codes/",
+      "documentation": "family",
+      "documentation_note": "Yahoo documents 553 errors, not the enhanced code 5.7.1."
+    },
+    {
+      "code": "554 30",
+      "enhanced_code": null,
+      "provider": "Yahoo Mail",
+      "provider_id": "yahoo",
+      "category": "Recipient Invalid",
+      "bounce_type": "hard",
+      "official_meaning": "Permanent failure. An invalid recipient address is one of Yahoo's listed causes for 554 errors, and its sample 554 bounce is for an account that does not exist.",
+      "remediation_steps": [
+        "Read the text after the code to confirm that it refers to the mailbox.",
+        "Remove the address from your list if it does.",
+        "Do not retry the same address."
+      ],
+      "official_source_url": "https://senders.yahooinc.com/smtp-error-codes/",
+      "documentation": "family",
+      "documentation_note": "Yahoo documents 554 errors, not the suffix 30. The category follows Yahoo's sample 554 bounce."
+    },
+    {
+      "code": "421 4.7.0",
+      "enhanced_code": "4.7.0",
+      "provider": "Yahoo Mail",
+      "provider_id": "yahoo",
+      "category": "Rate Limit",
+      "bounce_type": "soft",
+      "official_meaning": "Temporary problem blocking delivery. Yahoo's listed causes for 421 errors include unusual traffic, spam-like content, complaints and busy servers.",
+      "remediation_steps": [
+        "Let the server retry later.",
+        "Check the text for a TS tag, which points to reputation or volume.",
+        "Slow the sending rate if deferrals continue."
+      ],
+      "official_source_url": "https://senders.yahooinc.com/smtp-error-codes/",
+      "documentation": "family",
+      "documentation_note": "Yahoo documents 421 errors, not the enhanced code 4.7.0."
+    },
+    {
+      "code": "550 5.1.2",
+      "enhanced_code": "5.1.2",
+      "provider": "RFC 3463 (any provider)",
+      "provider_id": "rfc",
+      "category": "Recipient Invalid",
+      "bounce_type": "hard",
+      "official_meaning": "Bad destination system address. The domain to the right of the @ does not exist or cannot accept mail.",
+      "remediation_steps": [
+        "Check the domain for typos.",
+        "Confirm that the domain publishes a working MX record.",
+        "Remove the address if the domain is dead."
+      ],
+      "official_source_url": "https://datatracker.ietf.org/doc/html/rfc3463",
+      "documentation": "enhanced_only",
+      "documentation_note": "The source defines the enhanced code. The three-digit reply code paired with it can vary by server."
+    },
+    {
+      "code": "452 4.2.2",
+      "enhanced_code": "4.2.2",
+      "provider": "RFC 3463 (any provider)",
+      "provider_id": "rfc",
+      "category": "Mailbox/Size",
+      "bounce_type": "soft",
+      "official_meaning": "Mailbox full. The user has exceeded a storage quota or physical capacity.",
+      "remediation_steps": [
+        "Let the server retry, because the recipient may free up space.",
+        "Pause the address if it keeps bouncing."
+      ],
+      "official_source_url": "https://datatracker.ietf.org/doc/html/rfc3463",
+      "documentation": "enhanced_only",
+      "documentation_note": "The source defines the enhanced code. The three-digit reply code paired with it can vary by server."
+    },
+    {
+      "code": "552 5.3.4",
+      "enhanced_code": "5.3.4",
+      "provider": "RFC 3463 (any provider)",
+      "provider_id": "rfc",
+      "category": "Mailbox/Size",
+      "bounce_type": "hard",
+      "official_meaning": "Message too big for system. The message is larger than the per-message size limit.",
+      "remediation_steps": [
+        "Remove or compress attachments.",
+        "Link to a hosted file instead.",
+        "Resend the smaller message."
+      ],
+      "official_source_url": "https://datatracker.ietf.org/doc/html/rfc3463",
+      "documentation": "enhanced_only",
+      "documentation_note": "The source defines the enhanced code. The three-digit reply code paired with it can vary by server."
+    }
+  ]
+}

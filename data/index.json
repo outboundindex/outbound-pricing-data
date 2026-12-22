@@ -2,7 +2,7 @@
   "publisher": "Outbound Index",
   "homepage": "https://www.theoutboundindex.com",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-  "updated_at": "2026-12-22T12:00:00Z",
+  "updated_at": "2026-12-22T14:00:00Z",
   "cors": "*",
   "endpoints": [
     {
@@ -62,6 +62,21 @@
       "json_url": "https://www.theoutboundindex.com/data/bulk-sender-rules.json",
       "study_url": "https://www.theoutboundindex.com/guides/bulk-email-sender-requirements",
       "records": 3
+    },
+    {
+      "id": "smtp-error-codes-2026",
+      "title": "SMTP & NDR Bounce Error Codes: Gmail, Microsoft 365, Yahoo Mail & RFC 3463 (2026)",
+      "json_url": "https://www.theoutboundindex.com/data/smtp-error-codes.json",
+      "study_url": "https://www.theoutboundindex.com/guides/email-smtp-error-codes",
+      "records": 26
+    },
+    {
+      "id": "email-auth-adoption-2026-12",
+      "title": "Email Authentication Adoption Across B2B Sales-Tech Vendors (December 2026 Edition)",
+      "json_url": "https://www.theoutboundindex.com/data/email-auth-adoption.json",
+      "csv_url": "https://www.theoutboundindex.com/data/email-auth-adoption-2026-12.csv",
+      "study_url": "https://www.theoutboundindex.com/guides/email-authentication-adoption-2026-12",
+      "records": 180
     }
   ],
   "free_interactive_tools": [
@@ -73,6 +88,7 @@
     "https://www.theoutboundindex.com/guides/cold-email-spam-checker",
     "https://www.theoutboundindex.com/guides/clay-pricing-and-credit-costs",
     "https://www.theoutboundindex.com/guides/cold-email-warmup-schedule-generator",
-    "https://www.theoutboundindex.com/guides/bulk-email-sender-requirements"
+    "https://www.theoutboundindex.com/guides/bulk-email-sender-requirements",
+    "https://www.theoutboundindex.com/guides/email-smtp-error-codes"
   ]
 }
