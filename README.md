@@ -1,6 +1,6 @@
-# Outbound Sales Software Pricing & Email Sending Limits Open Dataset (2026)
+# Outbound Sales Software Pricing, Email Sending Limits & Deliverability Open Dataset (2026)
 
-Machine-readable, vendor-sourced datasets tracking published pricing across **38 B2B outbound sales platforms**, **18 dated 2024–2026 SaaS pricing & packaging changes**, and **2026 Google Workspace, Microsoft 365 (TERRL), and bulk-sender email sending limits**.
+Machine-readable, vendor-sourced datasets tracking published pricing across **38 B2B outbound sales platforms**, **18 dated 2024–2026 SaaS pricing & packaging changes**, **2026 Google Workspace, Microsoft 365 (TERRL), and bulk-sender email sending limits**, **Apollo.io 2026 unified credit rules**, and a **120-phrase Cold Email Spam-Trigger Lexicon**.
 
 Every record is verified directly from official vendor pricing pages and documentation with source URLs and check dates. Licensed under **CC BY 4.0**.
 
@@ -12,11 +12,15 @@ Every record is verified directly from official vendor pricing pages and documen
 | **2026 Outbound Tool Pricing Index (38 Vendors)** | `https://www.theoutboundindex.com/data/pricing.json` | [CSV](https://www.theoutboundindex.com/benchmarks/outbound-pricing-index-2026.csv) | [Pricing Statistics & Methodology](https://www.theoutboundindex.com/guides/outbound-tool-pricing-statistics) |
 | **Outbound SaaS Pricing Change Log (18 Events)** | `https://www.theoutboundindex.com/data/pricing-changes.json` | [CSV](https://www.theoutboundindex.com/benchmarks/outbound-pricing-changes-2026.csv) | [Pricing Change Tracker](https://www.theoutboundindex.com/guides/outbound-pricing-changes) |
 | **2026 Email Sending Limits & Bulk-Sender Rules** | `https://www.theoutboundindex.com/data/sending-limits.json` | — | [Google Workspace & M365 Sending Limits + TERRL Calculator](https://www.theoutboundindex.com/guides/email-sending-limits) |
+| **Apollo.io 2026 Credit Limits & Plans** | `https://www.theoutboundindex.com/data/apollo-pricing.json` | — | [Apollo.io Credit Limits & Seat Calculator](https://www.theoutboundindex.com/guides/apollo-credit-limits-and-pricing) |
+| **Cold Email Spam-Trigger Lexicon (120 Phrases)** | `https://www.theoutboundindex.com/data/spam-triggers.json` | — | [Free Cold Email Spam-Trigger & Readability Grader](https://www.theoutboundindex.com/guides/cold-email-spam-checker) |
 
-## Free Browser-Side Utilities
+## Free Browser-Side Utilities (Zero Login · Embeddable via `?embed=1`)
 
 - **SPF, DMARC & DKIM Bulk-Sender Deliverability Checker (Live Browser Cloudflare DoH):** https://www.theoutboundindex.com/guides/email-deliverability-checker
+- **Cold Email Spam-Trigger & Readability Grader (100% Client-Side):** https://www.theoutboundindex.com/guides/cold-email-spam-checker
 - **Google Workspace & Microsoft 365 TERRL Sending-Limit Calculator:** https://www.theoutboundindex.com/guides/email-sending-limits
+- **Apollo.io 2026 Credit & Seat Cost Calculator:** https://www.theoutboundindex.com/guides/apollo-credit-limits-and-pricing
 - **Cold Email Domain & Mailbox Calculator:** https://www.theoutboundindex.com/guides/cold-email-domain-calculator
 - **Cold Email Sequencer Cost Calculator:** https://www.theoutboundindex.com/guides/cold-email-cost-calculator
 
@@ -42,7 +46,7 @@ curl -s https://www.theoutboundindex.com/data/index.json | jq .
 
 ## Repository Structure
 
-- `data/` — JSON snapshots (`index.json`, `pricing.json`, `pricing-changes.json`, `sending-limits.json`)
+- `data/` — JSON snapshots (`index.json`, `pricing.json`, `pricing-changes.json`, `sending-limits.json`, `apollo-pricing.json`, `spam-triggers.json`)
 - `csv/` — Flat CSV tables (`outbound-pricing-index-2026.csv`, `outbound-pricing-changes-2026.csv`)
 - `examples/` — Zero-dependency Python and JavaScript query scripts using the live CORS JSON API
 
@@ -57,4 +61,4 @@ curl -s https://www.theoutboundindex.com/data/index.json | jq .
 Released under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
 **Citation:**
-> Outbound Index, *Outbound Sales Software Pricing & Email Sending Limits Open Dataset (2026)*, https://www.theoutboundindex.com/guides/outbound-tool-pricing-statistics (CC BY 4.0).
+> Outbound Index, *Outbound Sales Software Pricing, Email Sending Limits & Deliverability Open Dataset (2026)*, https://www.theoutboundindex.com/guides/outbound-tool-pricing-statistics (CC BY 4.0).

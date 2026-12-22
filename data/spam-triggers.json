@@ -1,0 +1,792 @@
+{
+  "id": "spam-triggers-2026",
+  "title": "Cold Email Spam-Trigger Lexicon & Readability Heuristics (2026)",
+  "publisher": "Outbound Index",
+  "url": "https://www.theoutboundindex.com/guides/cold-email-spam-checker",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "updated_at": "2026-12-22",
+  "total_phrases": 120,
+  "categories": [
+    {
+      "id": "urgency_pressure",
+      "label": "Urgency & Artificial Pressure",
+      "why": "High-pressure countdown phrases mimic promotional blasts and correlate with elevated recipient spam-complaint rates.",
+      "count": 20
+    },
+    {
+      "id": "exaggerated_claims",
+      "label": "Exaggerated Claims & Hype",
+      "why": "Superlative ROI promises trigger Bayesian content filters and erode trust on cold first-touch emails.",
+      "count": 22
+    },
+    {
+      "id": "financial_promo_bait",
+      "label": "Financial, Free & Promo Bait",
+      "why": "Promotional discount and monetary bait phrases push B2B outreach toward Gmail Promotions or spam folders.",
+      "count": 22
+    },
+    {
+      "id": "deceptive_subject_tricks",
+      "label": "Deceptive Thread & Alert Tricks",
+      "why": "Fake reply prefixes and manufactured security/invoice alerts drive spam complaints and violate bulk-sender trust standards.",
+      "count": 16
+    },
+    {
+      "id": "hard_sell_link_bait",
+      "label": "Hard-Sell & Link-Click Bait",
+      "why": "Imperative click commands and generic mass-mail greetings strongly signal automated marketing blasts.",
+      "count": 22
+    },
+    {
+      "id": "compliance_and_bulk_signals",
+      "label": "Compliance & Bulk-Mail Signals",
+      "why": "Classic mass-solicitation terminology and unsolicited-offer wording are heavily weighted in spam-filter rule sets.",
+      "count": 18
+    }
+  ],
+  "structural_heuristics": {
+    "cold_first_touch_word_target": "50-125 words",
+    "subject_length_target_chars": "15-50 characters (avoids mobile truncation)",
+    "reading_grade_target": "Flesch-Kincaid Grade 5-8",
+    "cold_first_touch_link_cap": 1,
+    "banned_url_shorteners": [
+      "bit.ly",
+      "tinyurl.com",
+      "t.co",
+      "goo.gl",
+      "ow.ly",
+      "rb.gy",
+      "is.gd",
+      "shorturl.at"
+    ],
+    "merge_tag_patterns": [
+      "{{...}}",
+      "{%...%}",
+      "[First Name]",
+      "[Company]",
+      "<Company>"
+    ]
+  },
+  "phrases": [
+    {
+      "phrase": "act now",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "urgent",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "last chance",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "expires today",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "limited time",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "don't miss out",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "final notice",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "immediate response",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "hurry",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "offer expires",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "today only",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "time sensitive",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "instant access",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "while supplies last",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "now only",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "take action",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "once in a lifetime",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "before it's too late",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "high"
+    },
+    {
+      "phrase": "apply now",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "deadline",
+      "category": "urgency_pressure",
+      "category_label": "Urgency & Artificial Pressure",
+      "severity": "medium"
+    },
+    {
+      "phrase": "guaranteed",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "100% free",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "100% satisfied",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "risk-free",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "no risk",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "no obligation",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "medium"
+    },
+    {
+      "phrase": "no strings attached",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "miracle",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "revolutionary",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "medium"
+    },
+    {
+      "phrase": "unbelievable",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "best price",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "medium"
+    },
+    {
+      "phrase": "lowest price",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "double your",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "triple your",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "10x your",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "explode your",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "skyrocket",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "medium"
+    },
+    {
+      "phrase": "proven results",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "medium"
+    },
+    {
+      "phrase": "breakthrough",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "medium"
+    },
+    {
+      "phrase": "secret formula",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "winner",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "congratulations",
+      "category": "exaggerated_claims",
+      "category_label": "Exaggerated Claims & Hype",
+      "severity": "high"
+    },
+    {
+      "phrase": "free trial",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "free consultation",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "free quote",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "free gift",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "free access",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "discount",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "save big",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "save up to",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "special promotion",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "exclusive deal",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "earn extra",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "make money",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "cash bonus",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "fast cash",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "no credit card",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "no hidden fees",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "lowest rate",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "refinance",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "pre-approved",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "wire transfer",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "bitcoin",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "crypto",
+      "category": "financial_promo_bait",
+      "category_label": "Financial, Free & Promo Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "re:",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "fwd:",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "action required",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "account suspended",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "verify your account",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "security alert",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "important notice",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "following up on our call",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "per our conversation",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "as discussed",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "unopened message",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "did you see this",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "attempt #2",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "final attempt",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "friendly reminder",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "medium"
+    },
+    {
+      "phrase": "invoice attached",
+      "category": "deceptive_subject_tricks",
+      "category_label": "Deceptive Thread & Alert Tricks",
+      "severity": "high"
+    },
+    {
+      "phrase": "click here",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "click below",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "buy now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "order now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "sign up free",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "subscribe now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "call now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "visit our website",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "check this out",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "see for yourself",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "open attachment",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "download now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "limited offer",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "get started now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "book a demo today",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "schedule a call now",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "don't delete",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "read this",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "this isn't spam",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "not spam",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "dear friend",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "high"
+    },
+    {
+      "phrase": "dear sir",
+      "category": "hard_sell_link_bait",
+      "category_label": "Hard-Sell & Link-Click Bait",
+      "severity": "medium"
+    },
+    {
+      "phrase": "opt-in",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "medium"
+    },
+    {
+      "phrase": "unsubscribe here",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "medium"
+    },
+    {
+      "phrase": "mass email",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "bulk email",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "direct marketing",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "medium"
+    },
+    {
+      "phrase": "multi-level",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "mlm",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "work from home",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "be your own boss",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "financial freedom",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "lose weight",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "as seen on",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "prize",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "sweepstakes",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "jackpot",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "urgent response needed",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    },
+    {
+      "phrase": "confidential",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "medium"
+    },
+    {
+      "phrase": "100% guaranteed",
+      "category": "compliance_and_bulk_signals",
+      "category_label": "Compliance & Bulk-Mail Signals",
+      "severity": "high"
+    }
+  ]
+}

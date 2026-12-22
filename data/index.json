@@ -2,7 +2,7 @@
   "publisher": "Outbound Index",
   "homepage": "https://www.theoutboundindex.com",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-  "updated_at": "2026-12-22T07:56:00Z",
+  "updated_at": "2026-12-22T09:55:00Z",
   "cors": "*",
   "endpoints": [
     {
@@ -27,12 +27,28 @@
       "json_url": "https://www.theoutboundindex.com/data/sending-limits.json",
       "study_url": "https://www.theoutboundindex.com/guides/email-sending-limits",
       "records": 3
+    },
+    {
+      "id": "apollo-pricing-2026",
+      "title": "Apollo.io Credit Limits, Plans & Pricing Rules (2026)",
+      "json_url": "https://www.theoutboundindex.com/data/apollo-pricing.json",
+      "study_url": "https://www.theoutboundindex.com/guides/apollo-credit-limits-and-pricing",
+      "records": 4
+    },
+    {
+      "id": "spam-triggers-2026",
+      "title": "Cold Email Spam-Trigger Lexicon & Readability Heuristics (2026)",
+      "json_url": "https://www.theoutboundindex.com/data/spam-triggers.json",
+      "study_url": "https://www.theoutboundindex.com/guides/cold-email-spam-checker",
+      "records": 120
     }
   ],
   "free_interactive_tools": [
     "https://www.theoutboundindex.com/guides/email-deliverability-checker",
     "https://www.theoutboundindex.com/guides/cold-email-cost-calculator",
     "https://www.theoutboundindex.com/guides/cold-email-domain-calculator",
-    "https://www.theoutboundindex.com/guides/email-sending-limits"
+    "https://www.theoutboundindex.com/guides/email-sending-limits",
+    "https://www.theoutboundindex.com/guides/apollo-credit-limits-and-pricing",
+    "https://www.theoutboundindex.com/guides/cold-email-spam-checker"
   ]
 }

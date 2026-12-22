@@ -1,0 +1,110 @@
+{
+  "dataset": "Apollo.io Credit Limits, Plans & Pricing Rules (2026)",
+  "publisher": "Outbound Index",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "verified_date": "2026-12-22",
+  "canonical_url": "https://www.theoutboundindex.com/guides/apollo-credit-limits-and-pricing",
+  "official_sources": [
+    {
+      "name": "Apollo.io Official Pricing & FAQ",
+      "url": "https://www.apollo.io/pricing",
+      "checked_date": "2026-12-22"
+    },
+    {
+      "name": "Apollo Knowledge Base — Review Credit Usage",
+      "url": "https://knowledge.apollo.io/hc/en-us/articles/9527776320781-Review-Credit-Usage-in-Apollo",
+      "checked_date": "2026-12-22"
+    },
+    {
+      "name": "Apollo Official Company Overview (llm-info)",
+      "url": "https://www.apollo.io/llm-info",
+      "checked_date": "2026-12-22"
+    }
+  ],
+  "plans": [
+    {
+      "plan": "Free",
+      "monthly_usd_per_seat": 0,
+      "annual_equiv_usd_per_seat": 0,
+      "annual_total_usd_per_seat": 0,
+      "monthly_credits_per_seat": 75,
+      "annual_credits_per_seat": 900,
+      "grant_schedule": "Granted monthly",
+      "min_seats": 1,
+      "email_sending_providers": "Gmail accounts only",
+      "api_access": false,
+      "notes": "No time limit; lower record selection limit in search."
+    },
+    {
+      "plan": "Basic",
+      "monthly_usd_per_seat": 65,
+      "annual_equiv_usd_per_seat": 49,
+      "annual_total_usd_per_seat": 588,
+      "monthly_credits_per_seat": 2500,
+      "annual_credits_per_seat": 30000,
+      "grant_schedule": "Monthly on monthly plans; full 12-month pool upfront on annual plans",
+      "min_seats": 1,
+      "email_sending_providers": "Gmail, Microsoft Office, or any email provider",
+      "api_access": false,
+      "notes": "Unified credit pool shared across all seats on the account."
+    },
+    {
+      "plan": "Professional",
+      "monthly_usd_per_seat": 99,
+      "annual_equiv_usd_per_seat": 79,
+      "annual_total_usd_per_seat": 948,
+      "monthly_credits_per_seat": 4000,
+      "annual_credits_per_seat": 48000,
+      "grant_schedule": "Monthly on monthly plans; full 12-month pool upfront on annual plans",
+      "min_seats": 1,
+      "email_sending_providers": "Gmail, Microsoft Office, or any email provider",
+      "api_access": false,
+      "notes": "Adds higher credit allowance, AI features, call recording, and advanced CRM integrations."
+    },
+    {
+      "plan": "Custom (formerly Organization)",
+      "monthly_usd_per_seat": null,
+      "annual_equiv_usd_per_seat": null,
+      "annual_total_usd_per_seat": null,
+      "monthly_credits_per_seat": null,
+      "annual_credits_per_seat": null,
+      "grant_schedule": "Annual contract; custom credit volume",
+      "min_seats": 3,
+      "email_sending_providers": "Gmail, Microsoft Office, or any email provider",
+      "api_access": true,
+      "notes": "Public $119/seat/mo Organization pricing was removed from apollo.io/pricing by Dec 2026; SSO, API access, and custom volumes require sales quote."
+    }
+  ],
+  "unified_credit_rates": {
+    "verified_business_email": 1,
+    "mobile_or_phone_number_reveal": 8,
+    "caveat": "Applies to direct reveals on the unified-credit plan. Waterfall enrichment, AI research runs, dialer minutes, and third-party enrichments may consume different credit amounts inside your workspace."
+  },
+  "billing_and_governance_rules": {
+    "team_credit_pooling": true,
+    "plan_mixing_allowed": false,
+    "unused_credits_roll_over": false,
+    "addon_credits_roll_over": false,
+    "addon_credits_auto_renew": true,
+    "per_user_admin_credit_caps": true,
+    "monthly_to_annual_switch": "Allowed anytime; prior payment prorated toward annual plan.",
+    "annual_to_monthly_switch": "Requires canceling annual plan and waiting until end of term; mid-cycle annual downgrades not permitted.",
+    "mid_cycle_downgrade_refunds": false,
+    "single_action_export_without_limit": 10000,
+    "data_resale_or_external_product_use": "Prohibited on standard plans; requires separate API reseller agreement."
+  },
+  "historical_packaging_changes_2025_2026": [
+    {
+      "window": "2025-03 to 2026",
+      "change": "Unified Credits & Basic Monthly Increase",
+      "before": "Separate email/mobile/export buckets; Basic $59/mo monthly (60,000 annual credits); Professional 120,000 annual credits",
+      "after": "Single unified credit currency (1 email / 8 phone); Basic $65/mo monthly (+10.2%, $49/mo annual held), 30,000 annual credits (-50%); Professional 48,000 annual credits (-60%)"
+    },
+    {
+      "window": "2026-12",
+      "change": "Organization Tier Removed from Public Pricing",
+      "before": "Organization published at $119/user/mo billed annually (3-seat minimum)",
+      "after": "Replaced by quote-only Custom tier on apollo.io/pricing"
+    }
+  ]
+}
