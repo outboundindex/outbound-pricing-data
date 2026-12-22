@@ -1,0 +1,66 @@
+{
+  "dataset": "Cold Email Domain Warmup & Daily Sending Ramp Presets + 2026 Provider Guardrails",
+  "publisher": "Outbound Index",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "verified_date": "2026-12-22",
+  "canonical_url": "https://www.theoutboundindex.com/guides/cold-email-warmup-schedule-generator",
+  "provider_hard_ceilings_2026": [
+    {
+      "provider": "Google Workspace (Paid)",
+      "documented_ceiling": "2,000 messages / rolling 24h per user (1,500 mail merge); 500/24h during free trial",
+      "bulk_sender_threshold": ">= 5,000 messages/day to personal Gmail accounts requires SPF + DKIM + DMARC, RFC 8058 one-click unsubscribe, and < 0.3% Postmaster spam rate",
+      "source_url": "https://support.google.com/a/answer/166852"
+    },
+    {
+      "provider": "Microsoft 365 Exchange Online",
+      "documented_ceiling": "10,000 recipients/day mailbox cap, constrained by Tenant External Recipient Rate Limit (TERRL = 500 * N^0.7 + 9,500 external recipients/24h)",
+      "bulk_sender_threshold": ">= 5,000 messages/day to Outlook.com/Hotmail/Live triggers 550 5.7.515 rejection without SPF + DKIM + DMARC alignment",
+      "source_url": "https://learn.microsoft.com/en-us/office365/servicedescriptions/exchange-online-service-description/exchange-online-limits"
+    },
+    {
+      "provider": "Yahoo Mail",
+      "documented_ceiling": "No public per-mailbox SMTP quota; bulk-sender enforcement applies to high-volume senders",
+      "bulk_sender_threshold": "Requires SPF + DKIM + DMARC, RFC 8058 one-click unsubscribe honored within 2 days, and < 0.3% spam complaint rate",
+      "source_url": "https://senders.yahooinc.com/best-practices/"
+    }
+  ],
+  "configurable_ramp_presets": [
+    {
+      "id": "conservative",
+      "name": "Conservative (Brand-New Secondary Domain)",
+      "weeks": 6,
+      "target_cold_per_mailbox_per_day": 25,
+      "warmup_floor_per_mailbox": 10,
+      "warmup_peak_per_mailbox": 20,
+      "cold_start_week": 3,
+      "note": "User-configurable preset for newly registered secondary sending domains (days 1-14 warmup-only before first cold sequence)."
+    },
+    {
+      "id": "standard",
+      "name": "Standard B2B Outbound (Aged 30+ Days)",
+      "weeks": 4,
+      "target_cold_per_mailbox_per_day": 35,
+      "warmup_floor_per_mailbox": 10,
+      "warmup_peak_per_mailbox": 20,
+      "cold_start_week": 3,
+      "note": "User-configurable preset balancing 2 weeks of warmup-only activity followed by a 2-week cold campaign ramp."
+    },
+    {
+      "id": "established",
+      "name": "Established Domain (Adding Fresh Mailboxes)",
+      "weeks": 4,
+      "target_cold_per_mailbox_per_day": 50,
+      "warmup_floor_per_mailbox": 15,
+      "warmup_peak_per_mailbox": 25,
+      "cold_start_week": 2,
+      "note": "User-configurable preset for new user seats on a domain that already has established sending reputation and passing SPF/DKIM/DMARC."
+    }
+  ],
+  "dns_preflight_checklist": [
+    "Verify SPF record includes only active sending hosts and stays within the RFC 7208 10-DNS-lookup limit.",
+    "Enable 2048-bit DKIM signing on every mailbox provider before sending day-1 warmup traffic.",
+    "Publish a valid DMARC record (starting at p=none with rua reporting, progressing to p=quarantine or p=reject once aligned).",
+    "Configure custom tracking domain over HTTPS or disable open-tracking pixels for cold outbound.",
+    "Register every sending domain in Google Postmaster Tools and Microsoft SNDS before scaling past 50 sends/day."
+  ]
+}

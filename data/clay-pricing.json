@@ -1,0 +1,164 @@
+{
+  "dataset": "Clay Credit & Action Cost Breakdown, Plans & Pricing Rules (2026)",
+  "publisher": "Outbound Index",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "verified_date": "2026-12-22",
+  "canonical_url": "https://www.theoutboundindex.com/guides/clay-pricing-and-credit-costs",
+  "official_sources": [
+    {
+      "name": "Clay Official Pricing & FAQ",
+      "url": "https://www.clay.com/pricing",
+      "checked_date": "2026-12-22"
+    },
+    {
+      "name": "Clay Docs \u2014 Actions & Data Credits",
+      "url": "https://university.clay.com/docs/actions-data-credits",
+      "checked_date": "2026-12-22"
+    },
+    {
+      "name": "Clay Docs \u2014 Plans & Billing",
+      "url": "https://university.clay.com/docs/plans-and-billing",
+      "checked_date": "2026-12-22"
+    },
+    {
+      "name": "Clay Docs \u2014 How AI Is Priced",
+      "url": "https://university.clay.com/docs/ai-pricing",
+      "checked_date": "2026-12-22"
+    }
+  ],
+  "free_trial": {
+    "duration_days": 14,
+    "data_credits": 1000,
+    "actions": 5000,
+    "included": "Webhooks, CRM integrations, email sequencers, and HTTP API",
+    "excluded": "Phone number enrichment requires a paid plan"
+  },
+  "plans": [
+    {
+      "plan": "Free",
+      "monthly_usd": 0,
+      "annual_equiv_usd": 0,
+      "billing_options": "Free forever",
+      "base_monthly_actions": 500,
+      "base_monthly_data_credits": 100,
+      "data_credit_range": "100",
+      "rows_per_table": 200,
+      "search_results_30d": 2000,
+      "seats": "Unlimited",
+      "phone_enrichment": false,
+      "crm_sync_and_http_api": false,
+      "notes": "Up to 100 runs per workflow; includes multi-provider waterfalls, Claygent, BYOK, and Clay Sequencer."
+    },
+    {
+      "plan": "Flex",
+      "monthly_usd": 50,
+      "annual_equiv_usd": null,
+      "billing_options": "Monthly only",
+      "base_monthly_actions": 3000,
+      "base_monthly_data_credits": 500,
+      "data_credit_range": "500 (top-ups up to 10x)",
+      "rows_per_table": 50000,
+      "search_results_30d": 50000,
+      "seats": "Unlimited",
+      "phone_enrichment": true,
+      "crm_sync_and_http_api": false,
+      "notes": "Unlimited workflow runs; topic intent sourcing; segment-based sequences up to 1,000 active leads/mo; CLI/API & MCP."
+    },
+    {
+      "plan": "Launch",
+      "monthly_usd": 185,
+      "annual_equiv_usd": 166.5,
+      "billing_options": "Monthly or annual (10% off)",
+      "base_monthly_actions": 15000,
+      "base_monthly_data_credits": 2500,
+      "data_credit_range": "2,500 to 10,000/mo",
+      "rows_per_table": 50000,
+      "search_results_30d": "Unlimited",
+      "seats": "Unlimited",
+      "phone_enrichment": true,
+      "crm_sync_and_http_api": false,
+      "notes": "26% cheaper data credits vs. Flex; job change & intent signals; unlimited active leads in Clay Sequencer."
+    },
+    {
+      "plan": "Growth",
+      "monthly_usd": 495,
+      "annual_equiv_usd": 445.5,
+      "billing_options": "Monthly or annual (10% off)",
+      "base_monthly_actions": 40000,
+      "base_monthly_data_credits": 6000,
+      "data_credit_range": "6,000 to 100,000/mo",
+      "rows_per_table": 50000,
+      "search_results_30d": "Unlimited",
+      "seats": "Unlimited",
+      "phone_enrichment": true,
+      "crm_sync_and_http_api": true,
+      "notes": "CRM & data warehouse sync up to 250,000 records, webhooks, HTTP API, web de-anonymization signals, ad audience sync, buy domains/emails for Sequencer, priority support."
+    },
+    {
+      "plan": "Enterprise",
+      "monthly_usd": null,
+      "annual_equiv_usd": null,
+      "billing_options": "Custom annual commitment",
+      "base_monthly_actions": 200000,
+      "base_monthly_data_credits": 100000,
+      "data_credit_range": "100,000+/mo (custom)",
+      "rows_per_table": "Custom / bulk enrichment",
+      "search_results_30d": "Unlimited",
+      "seats": "Unlimited",
+      "phone_enrichment": true,
+      "crm_sync_and_http_api": true,
+      "notes": "Unlimited CRM/warehouse sync, workbook & workflow credit budgets, SSO/SAML & SCIM, RBAC & User Groups, IP allowlists, dedicated Growth Strategist."
+    }
+  ],
+  "dual_meter_rules": {
+    "actions": {
+      "unit_cost_guideline": "Starts at <$0.01 per Action (a few tenths of a penny); gets cheaper with scale.",
+      "consumes_one_action": [
+        "Each enrichment from any provider",
+        "Running enrichments or AI using your own API keys (BYOK)",
+        "Each AI prompt run (except Classify alpha)",
+        "Signals",
+        "CRM and data warehouse exports/syncs",
+        "HTTP API calls and ads audience exports",
+        "Clay Sequencer (1 Action per lead added to campaign, not per email sent) or external sequencer export",
+        "Actions triggered by reps via MCP"
+      ],
+      "zero_actions_and_zero_credits": [
+        "Sourcing accounts/people in Clay database",
+        "CRM, data warehouse, and webhook imports",
+        "Clay formulas, filters, scoring, and normalization",
+        "Sculptor and audience creation (only exports count)",
+        "Send Table Data and Lookup Single Row in Other Table",
+        "Classify AI (temporarily free during alpha)",
+        "Any enrichment that returns no result (refunded / not charged)"
+      ],
+      "rollover": false,
+      "one_time_top_ups_allowed": false
+    },
+    "data_credits": {
+      "starting_unit_cost_usd": 0.05,
+      "typical_full_record_credits": "6 to 20 Data Credits per fully enriched record (company + person + email + phone + custom AI)",
+      "official_example_100_contacts": {
+        "clay_marketplace_credits": 95,
+        "byok_email_credits": 50,
+        "breakdown": "Find 100 people (0 cr) + LinkedIn profiles (0.5 cr x 100 = 50 cr) + Email finder at 90% match (0.5 cr x 90 = 45 cr) + select email validators (0 cr)"
+      },
+      "monthly_rollover_cap": "2x plan monthly Data Credit allocation",
+      "annual_rollover_cap": "Up to 15% of prior year's purchased Data Credits upon renewal at same or higher tier",
+      "mid_cycle_upgrade_behavior": "Unused Data Credits and Actions are deducted as an Unused plan credit on the upgrade invoice rather than rolling over; balances reset to new plan.",
+      "top_up_premium_pct": 30,
+      "legacy_top_up_premium_pct": 50,
+      "top_up_min_credits": 250,
+      "top_up_cap_multiplier": "4x monthly Data Credit allocation (10x on Flex)",
+      "auto_top_up_min_trigger_pct": 15
+    },
+    "ai_pricing": {
+      "fixed_models_share_pct": 80,
+      "variable_models_share_pct": 20,
+      "variable_markup_pct": 0,
+      "variable_formula": "Credit Charge = Actual LLM Cost ($) / Workspace Cost Per Credit ($)",
+      "withholding_percentile": 75,
+      "clay_api_vs_byok_speed": "Up to 2x faster using Clay's API keys due to negotiated provider rate limits"
+    }
+  }
+}

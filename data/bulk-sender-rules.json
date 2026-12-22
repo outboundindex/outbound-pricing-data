@@ -1,0 +1,285 @@
+{
+  "dataset": "2026 Bulk-Sender Email Authentication Rules: Google vs. Yahoo vs. Microsoft",
+  "publisher": "Outbound Index",
+  "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+  "verified_date": "2026-12-22",
+  "canonical_url": "https://www.theoutboundindex.com/guides/bulk-email-sender-requirements",
+  "providers": [
+    {
+      "id": "google",
+      "name": "Google (Gmail)",
+      "rules": {
+        "affected_domains": "Personal Gmail: @gmail.com and @googlemail.com. Mail to Google Workspace accounts is not covered.",
+        "threshold": "5,000 or more messages/day to personal Gmail accounts, counted per primary domain. Status is permanent once reached.",
+        "enforcement_date": "February 1, 2024",
+        "spf": "All senders: SPF or DKIM. Bulk: SPF and DKIM.",
+        "dkim": "Bulk: required. 1024-bit minimum, 2048-bit recommended.",
+        "dmarc": "Bulk: p=none minimum. From: domain aligned with SPF or DKIM.",
+        "one_click_unsubscribe": "Bulk marketing and subscribed mail: RFC 8058 headers plus a visible body link. mailto: alone does not qualify.",
+        "unsubscribe_sla": "Within 2 days (48 hours)",
+        "spam_rate": "Below 0.10%; never reach 0.30% (Postmaster Tools)",
+        "ptr_tls": "Valid forward and reverse DNS, and a TLS connection, for all senders",
+        "smtp_codes": "550 5.7.26 (unauthenticated or DMARC rejection); 421 4.7.28 (sending rate deferral)"
+      },
+      "sources": [
+        {
+          "title": "Google: Email sender guidelines",
+          "url": "https://support.google.com/a/answer/81126"
+        },
+        {
+          "title": "Google: Email sender guidelines FAQ",
+          "url": "https://support.google.com/a/answer/14229414"
+        },
+        {
+          "title": "Google: Gmail SMTP errors and codes",
+          "url": "https://support.google.com/a/answer/3726730"
+        }
+      ]
+    },
+    {
+      "id": "yahoo",
+      "name": "Yahoo Mail",
+      "rules": {
+        "affected_domains": "yahoo.com, aol.com and other consumer brands hosted by Yahoo Mail",
+        "threshold": "\"Significant volume\". Yahoo states it will not specify a number.",
+        "enforcement_date": "February 2024 (List-Unsubscribe enforcement from June 2024)",
+        "spf": "All senders: SPF or DKIM. Bulk: SPF and DKIM.",
+        "dkim": "Bulk: required. 1024-bit minimum.",
+        "dmarc": "Bulk: p=none minimum and DMARC must pass. From: aligned with SPF or DKIM; relaxed alignment accepted; rua strongly recommended.",
+        "one_click_unsubscribe": "Bulk marketing and subscribed mail: RFC 8058 POST highly recommended, mailto: acceptable, plus a visible body link",
+        "unsubscribe_sla": "Within 2 days",
+        "spam_rate": "Below 0.3%, calculated on mail delivered to the inbox",
+        "ptr_tls": "Valid forward and reverse DNS for all senders. TLS is not listed as a requirement.",
+        "smtp_codes": "553 / 554 (permanent failure, including failed authentication checks)"
+      },
+      "sources": [
+        {
+          "title": "Yahoo Sender Hub: Sender requirements",
+          "url": "https://senders.yahooinc.com/best-practices/"
+        },
+        {
+          "title": "Yahoo Sender Hub: FAQs",
+          "url": "https://senders.yahooinc.com/faqs/"
+        },
+        {
+          "title": "Yahoo Sender Hub: SMTP error codes",
+          "url": "https://senders.yahooinc.com/smtp-error-codes/"
+        }
+      ]
+    },
+    {
+      "id": "microsoft",
+      "name": "Microsoft (Outlook.com)",
+      "rules": {
+        "affected_domains": "outlook.com, hotmail.com, live.com and msn.com",
+        "threshold": "5,000 or more messages/day from the same 5322.From domain to Microsoft consumer mailboxes",
+        "enforcement_date": "May 5, 2025",
+        "spf": "Bulk: SPF must pass, in addition to DKIM",
+        "dkim": "Bulk: DKIM must pass, in addition to SPF. No key length stated in these sources.",
+        "dmarc": "Bulk: p=none minimum and DMARC must pass. 5322.From aligned with SPF or DKIM.",
+        "one_click_unsubscribe": "No RFC 8058 requirement stated. A clear, functional unsubscribe link is expected for marketing and bulk mail.",
+        "unsubscribe_sla": "No time limit stated",
+        "spam_rate": "No numeric ceiling stated",
+        "ptr_tls": "Neither is stated in these sources",
+        "smtp_codes": "550 5.7.515 (required authentication level not met)"
+      },
+      "sources": [
+        {
+          "title": "Microsoft Tech Community: Outlook high-volume sender requirements",
+          "url": "https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730"
+        },
+        {
+          "title": "Microsoft Support: Fix NDR error 550 5.7.515",
+          "url": "https://support.microsoft.com/outlook/fix-ndr-error-550-5-7-515-in-outlook-com"
+        }
+      ]
+    }
+  ],
+  "smtp_codes": [
+    {
+      "code": "550 5.7.515",
+      "provider": "Microsoft (Outlook.com)",
+      "type": "Rejection",
+      "meaning": "Access denied: the sending domain does not meet the required authentication level.",
+      "fix": "Make SPF pass and DKIM pass, then confirm DMARC passes with the 5322.From domain aligned to at least one of them. A recipient's Safe Senders list does not bypass this.",
+      "fix_ids": [
+        "spf",
+        "dkim",
+        "dmarc"
+      ],
+      "source_url": "https://support.microsoft.com/outlook/fix-ndr-error-550-5-7-515-in-outlook-com"
+    },
+    {
+      "code": "550 5.7.26",
+      "provider": "Google (Gmail)",
+      "type": "Rejection",
+      "meaning": "The message is unauthenticated, or it failed the sending domain's own DMARC policy.",
+      "fix": "Authenticate with SPF or DKIM (both for bulk senders) and align the From: domain with one of them.",
+      "fix_ids": [
+        "spf",
+        "dkim",
+        "dmarc"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "421 4.7.28",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "Gmail detected an unusual sending rate, or a sending quota was exceeded. The limit can apply to your IP, SPF domain, DKIM domain or a URL domain.",
+      "fix": "Stop sending for at least 10 minutes and identify the cause. If the message does not name the quota, assume DKIM, SPF and IP are all affected.",
+      "fix_ids": [],
+      "source_url": "https://support.google.com/a/answer/81126"
+    },
+    {
+      "code": "421 4.7.23",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "The sending IP has no PTR record, or its forward DNS does not match.",
+      "fix": "Publish a PTR record and a matching A or AAAA record.",
+      "fix_ids": [
+        "ptr"
+      ],
+      "source_url": "https://support.google.com/a/answer/14229414"
+    },
+    {
+      "code": "550 5.7.25",
+      "provider": "Google (Gmail)",
+      "type": "Rejection",
+      "meaning": "Blocked: the sending IP has no PTR record, or its forward DNS does not match.",
+      "fix": "Publish a PTR record and a matching A or AAAA record.",
+      "fix_ids": [
+        "ptr"
+      ],
+      "source_url": "https://support.google.com/a/answer/14229414"
+    },
+    {
+      "code": "421 4.7.27",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "Rate limited: SPF did not pass. Bulk senders must pass SPF.",
+      "fix": "Add the sending service to your SPF record.",
+      "fix_ids": [
+        "spf"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "550 5.7.27",
+      "provider": "Google (Gmail)",
+      "type": "Rejection",
+      "meaning": "Blocked: SPF did not pass. Bulk senders must pass SPF.",
+      "fix": "Add the sending service to your SPF record.",
+      "fix_ids": [
+        "spf"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "421 4.7.29",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "Rate limited: the message was not sent over a TLS connection.",
+      "fix": "Turn on TLS for outbound SMTP connections.",
+      "fix_ids": [
+        "tls"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "550 5.7.29",
+      "provider": "Google (Gmail)",
+      "type": "Rejection",
+      "meaning": "Blocked: the message was not sent over a TLS connection.",
+      "fix": "Turn on TLS for outbound SMTP connections.",
+      "fix_ids": [
+        "tls"
+      ],
+      "source_url": "https://support.google.com/a/answer/14229414"
+    },
+    {
+      "code": "421 4.7.30",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "Rate limited: DKIM did not pass. Bulk senders must pass DKIM.",
+      "fix": "Turn on DKIM signing and publish the matching public key.",
+      "fix_ids": [
+        "dkim"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "550 5.7.30",
+      "provider": "Google (Gmail)",
+      "type": "Rejection",
+      "meaning": "Blocked: DKIM did not pass. Bulk senders must pass DKIM.",
+      "fix": "Turn on DKIM signing and publish the matching public key.",
+      "fix_ids": [
+        "dkim"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "421 4.7.31",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "Rate limited: the domain has no DMARC record, or the record has no policy.",
+      "fix": "Publish a DMARC record with at least p=none.",
+      "fix_ids": [
+        "dmarc"
+      ],
+      "source_url": "https://support.google.com/a/answer/14229414"
+    },
+    {
+      "code": "421 4.7.32",
+      "provider": "Google (Gmail)",
+      "type": "Deferral",
+      "meaning": "Rate limited: the From: header is not aligned with the authenticated SPF or DKIM domain.",
+      "fix": "Use the From: domain, or one sharing its organizational domain, as the SPF MAIL FROM domain or the DKIM d= domain.",
+      "fix_ids": [
+        "dkim",
+        "dmarc"
+      ],
+      "source_url": "https://support.google.com/a/answer/3726730"
+    },
+    {
+      "code": "553 / 554",
+      "provider": "Yahoo Mail",
+      "type": "Rejection",
+      "meaning": "Permanent failure. Causes include an invalid address, failed DMARC or DKIM checks, and content or policy blocks.",
+      "fix": "Read the text after the code. If it mentions authentication, make SPF and DKIM pass and publish DMARC.",
+      "fix_ids": [
+        "spf",
+        "dkim",
+        "dmarc"
+      ],
+      "source_url": "https://senders.yahooinc.com/smtp-error-codes/"
+    }
+  ],
+  "fix_snippets": {
+    "spf": {
+      "label": "SPF record",
+      "snippet": "; One SPF TXT record per domain. Replace the include with your own provider's value.\nexample.com.  TXT  \"v=spf1 include:_spf.your-email-provider.com ~all\""
+    },
+    "dkim": {
+      "label": "DKIM record",
+      "snippet": "; Selector and public key come from your email provider. 1024-bit minimum, 2048-bit recommended.\nselector1._domainkey.example.com.  TXT  \"v=DKIM1; k=rsa; p=YOUR_PUBLIC_KEY\""
+    },
+    "dmarc": {
+      "label": "DMARC record",
+      "snippet": "; p=none is the minimum all three providers accept. rua sends you aggregate reports.\n_dmarc.example.com.  TXT  \"v=DMARC1; p=none; rua=mailto:dmarc-reports@example.com\""
+    },
+    "oneClick": {
+      "label": "One-click unsubscribe headers",
+      "snippet": "List-Unsubscribe-Post: List-Unsubscribe=One-Click\nList-Unsubscribe: <https://example.com/unsubscribe/UNIQUE_ID>"
+    },
+    "ptr": {
+      "label": "PTR and matching A record",
+      "snippet": "; Reverse DNS is set by whoever controls the sending IP. Both directions must match.\n10.2.0.192.in-addr.arpa.  PTR  mail.example.com.\nmail.example.com.         A    192.0.2.10"
+    },
+    "tls": {
+      "label": "Outbound TLS setting",
+      "snippet": "# Postfix main.cf: use TLS for outbound SMTP whenever the receiver offers it\nsmtp_tls_security_level = may"
+    }
+  }
+}

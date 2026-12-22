@@ -2,7 +2,7 @@
   "publisher": "Outbound Index",
   "homepage": "https://www.theoutboundindex.com",
   "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
-  "updated_at": "2026-12-22T09:55:00Z",
+  "updated_at": "2026-12-22T12:00:00Z",
   "cors": "*",
   "endpoints": [
     {
@@ -41,6 +41,27 @@
       "json_url": "https://www.theoutboundindex.com/data/spam-triggers.json",
       "study_url": "https://www.theoutboundindex.com/guides/cold-email-spam-checker",
       "records": 120
+    },
+    {
+      "id": "clay-pricing-2026",
+      "title": "Clay Credit & Action Cost Breakdown, Plans & Pricing Rules (2026)",
+      "json_url": "https://www.theoutboundindex.com/data/clay-pricing.json",
+      "study_url": "https://www.theoutboundindex.com/guides/clay-pricing-and-credit-costs",
+      "records": 5
+    },
+    {
+      "id": "warmup-schedule-2026",
+      "title": "Cold Email Domain Warmup & Daily Sending Ramp Presets + 2026 Provider Guardrails",
+      "json_url": "https://www.theoutboundindex.com/data/warmup-schedule.json",
+      "study_url": "https://www.theoutboundindex.com/guides/cold-email-warmup-schedule-generator",
+      "records": 3
+    },
+    {
+      "id": "bulk-sender-rules-2026",
+      "title": "2026 Bulk-Sender Email Authentication Rules: Google vs. Yahoo vs. Microsoft",
+      "json_url": "https://www.theoutboundindex.com/data/bulk-sender-rules.json",
+      "study_url": "https://www.theoutboundindex.com/guides/bulk-email-sender-requirements",
+      "records": 3
     }
   ],
   "free_interactive_tools": [
@@ -49,6 +70,9 @@
     "https://www.theoutboundindex.com/guides/cold-email-domain-calculator",
     "https://www.theoutboundindex.com/guides/email-sending-limits",
     "https://www.theoutboundindex.com/guides/apollo-credit-limits-and-pricing",
-    "https://www.theoutboundindex.com/guides/cold-email-spam-checker"
+    "https://www.theoutboundindex.com/guides/cold-email-spam-checker",
+    "https://www.theoutboundindex.com/guides/clay-pricing-and-credit-costs",
+    "https://www.theoutboundindex.com/guides/cold-email-warmup-schedule-generator",
+    "https://www.theoutboundindex.com/guides/bulk-email-sender-requirements"
   ]
 }
