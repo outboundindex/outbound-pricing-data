@@ -38,3 +38,11 @@ Structured JSON covering:
 - **Google Workspace & Gmail** rolling 24-hour message, recipient, external recipient, trial/upgrade ($100 USD / up to 75 days), SMTP relay, and Gmail API limits (`knowledge.workspace.google.com`).
 - **Microsoft 365 Exchange Online** per-mailbox limits (10,000 recipients/24h, 30 msgs/min), the **January 6, 2026 cancellation of the 2,000/mailbox ERR/MERRL (MC787382)**, and the active **Tenant External Recipient Rate Limit (TERRL)** formula `500 * (Licenses^0.7) + 9,500` (`learn.microsoft.com`, Microsoft Exchange Team Blog).
 - **2026 Bulk-Sender Enforcement Rules** across Google, Yahoo Mail, and Microsoft Outlook.com (including the May 5, 2025 `550; 5.7.515` rejection rule).
+
+### 4. `csv/email-auth-adoption-2026-12.csv` & `data/email-auth-adoption.json` (180 Vendors, Dec 2026)
+
+Direct public DNS-over-HTTPS (`cloudflare-dns.com/dns-query`) scan of **180 B2B sales-tech vendor apex domains** across 7 product categories, with an ISO UTC `checked_at` timestamp per domain.
+
+- **Measured DNS records:** SPF (`v=spf1`, qualifier `-all`/`~all`/`?all`, recursive lookup count, multiple-record check), DMARC (`_dmarc.<domain>`, `p=`, `sp=`, `pct=`, `rua`, `ruf`), BIMI (`default._bimi.<domain>`, VMC certificate URL), MTA-STS (`_mta-sts.<domain>`), TLS-RPT (`_smtp._tls.<domain>`), and primary MX provider.
+- **DKIM scope limitation:** Because DKIM selectors are private and arbitrary, public DNS can only probe a fixed set of 14 common selectors (`google`, `selector1`, `selector2`, `default`, `k1`, `s1`, `s2`, `dkim`, `mail`, `mandrill`, `pm`, `sig1`, `cm`, `zendesk1`). Results are reported strictly as a lower bound ("found on common selectors"); absence of a common selector does **not** prove a domain lacks DKIM.
+- **Cadence:** Re-run monthly; December 2026 is the baseline edition (`https://www.theoutboundindex.com/guides/email-authentication-adoption-2026-12`).
